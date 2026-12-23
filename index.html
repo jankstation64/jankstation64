@@ -37,10 +37,16 @@ const itemsRedes = () => WEB.redes.map(r => `<li>${r.url
   ? `<a href="${r.url}" target="_blank" rel="noopener">${r.nombre}</a>`
   : `${r.nombre} (muy pronto)`}</li>`).join("");
 
+// los marcados en Pages CMS; si no hay ninguno, los 3 más recientes
+function destacados() {
+  const elegidos = lista.filter(j => j.destacado);
+  return elegidos.length ? elegidos : lista.slice(0, 3);
+}
+
 function inicio() {
   return `<h1>Juegos retro a dos mandos</h1>
   <p>Jugamos juntos y puntuamos por separado.</p>
-  <h2>Destacados</h2><div class="rejilla">${lista.slice(0, 3).map(cartucho).join("")}</div>
+  ${lista.length ? `<h2>Destacados</h2><div class="rejilla">${destacados().map(cartucho).join("")}</div>` : ""}
   <div class="columnas"><section><h2>Últimas reviews</h2>${lista.map(j => `<div class="post">${portada(j)}<div>
     <h3><a href="#juego-${j.id}">${j.titulo}</a></h3><p>${fecha(j.fecha)}, ${j.consola}</p><p>${j.resumen}</p></div></div>`).join("")}</section>
   <aside><div class="caja"><h3>Quiénes somos</h3><p>${WEB.jugadores.join(" y ")}, dos amigos con ganas de rescatar clásicos.</p></div>
