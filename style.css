@@ -46,3 +46,4 @@ summary:hover,details[open] summary{border-color:var(--cian)}
 details ul{position:absolute;right:0;top:100%;min-width:220px;list-style:none;background:var(--negro);border:3px solid var(--cian);padding:6px 0}
 details li{padding:6px 14px}
 @media(max-width:600px){details ul{right:auto;left:0}}
+.caja ul { list-style-position: inside; }
