@@ -82,7 +82,7 @@ function review(j, k) {
   ${j.jank ? `<p>Jankómetro: ${"■".repeat(j.jank)}${"□".repeat(5 - j.jank)} ${JANK[j.jank - 1]}</p>` : ""}</div>
   <p>${(j.tags || []).map(t => `<a class="tag" href="#videojuegos" data-tag="${t}">#${t}</a>`).join(" ")}</p>
   <p>${j.video ? enlace(j.video, "Ver el vídeo") : ""} ${j.clip ? enlace(j.clip, "Ver el momento clip") : ""}</p>
-  <button id="copiar">Copiar enlace</button> <button data-crt>Efecto de tele sí/no</button>
+  <button data-crt>Efecto de tele sí/no</button>
   <p>${otro(J[k - 1], "Más nueva")}</p><p>${otro(J[k + 1], "Más antigua")}</p><p><a href="#videojuegos">Volver a videojuegos</a></p></article>`;
 }
 
@@ -111,7 +111,6 @@ function pintar() {
     filtrar();
   }
   if (ruta === "videos") $("tipo").onchange = e => $("lista-videos").innerHTML = videos(V.filter(v => !e.target.value || v.tipo === e.target.value));
-  if (j) $("copiar").onclick = e => navigator.clipboard.writeText(location.href).then(() => e.target.textContent = "Enlace copiado");
   document.querySelectorAll("nav a").forEach(a => a.hash === "#" + (j ? "videojuegos" : ruta) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   scrollTo(0, 0);
 }
