@@ -13,6 +13,7 @@ content:
       - { name: fecha, label: Fecha, type: date, required: true }
       - { name: nota1, label: Nota del jugador 1 (0 a 10), type: number, required: true }
       - { name: nota2, label: Nota del jugador 2 (0 a 10), type: number, required: true }
+      - { name: destacado, label: Destacado, type: boolean }
       - { name: portada, label: Portada, type: image }
       - { name: resumen, label: Resumen, type: string }
       - { name: texto, label: Review, type: text }
