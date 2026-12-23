@@ -3,105 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jankstation64 | Reviews de juegos retro a dos mandos</title>
-<meta name="description" content="Dos amigos jugando a juegos retro y contando qué les parecen.">
+<title>Jankstation64</title>
+<meta name="description" content="Juegos retro a dos mandos: reviews de Silvalions y TrueZamba.">
+<meta property="og:title" content="Jankstation64">
+<meta property="og:description" content="Juegos retro a dos mandos y opiniones sinceras.">
+<meta property="og:image" content="https://jankstation64.vercel.app/img/og.png">
+<meta property="og:url" content="https://jankstation64.vercel.app/">
+<link rel="icon" href="img/icono.png">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header><div class="barra">
   <a class="logo" href="#inicio">JANKSTATION64</a>
-  <nav><a href="#inicio">Inicio</a><a href="#videojuegos">Videojuegos</a><details id="menu-redes"><summary>Redes sociales ▾</summary><ul id="lista-redes">
-    <li>YouTube (muy pronto)</li><li>Twitch (muy pronto)</li><li>Instagram (muy pronto)</li><li>TikTok (muy pronto)</li></ul></details></nav>
+  <nav><a href="#inicio">Inicio</a><a href="#videojuegos">Videojuegos</a><a href="#estadisticas">Estadísticas</a>
+  <details id="menu-redes"><summary>Redes sociales ▾</summary><ul id="lista-redes"></ul></details></nav>
 </div></header>
 <main class="ancho" id="app"></main>
-<footer>Jankstation64. Dos mandos, juegos viejos y opiniones sinceras.</footer>
-
-<script>
-const app = document.getElementById("app");
-const menu = document.getElementById("menu-redes");
-document.addEventListener("click", e => { if (!menu.contains(e.target) || e.target.closest("a")) menu.open = false; });
-document.addEventListener("keydown", e => { if (e.key === "Escape") menu.open = false; });
-let WEB, lista;
-const crearId = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-");
-const leer = f => fetch(f, { cache: "no-cache" }).then(r => r.json());
-const media = j => ((j.notas[0] + j.notas[1]) / 2).toFixed(1);
-const fecha = f => f.split("-").reverse().join("/");
-const portada = j => `<div class="portada" ${j.portada ? `style="background-image:url('${j.portada}')"` : ""}></div>`;
-
-const cartucho = j => `<a class="cartucho" href="#juego-${j.id}"><div class="etiqueta">${portada(j)}
-  <div><h3>${j.titulo}</h3><p>${j.consola}</p><p class="nota">${media(j)}/10</p></div></div></a>`;
-
-const redes = () => `<ul>${itemsRedes()}</ul>`;
-const itemsRedes = () => WEB.redes.map(r => `<li>${r.url
-  ? `<a href="${r.url}" target="_blank" rel="noopener">${r.nombre}</a>`
-  : `${r.nombre} (muy pronto)`}</li>`).join("");
-
-// los marcados en Pages CMS; si no hay ninguno, los 3 más recientes
-function destacados() {
-  const elegidos = lista.filter(j => j.destacado);
-  return elegidos.length ? elegidos : lista.slice(0, 3);
-}
-
-function inicio() {
-  return `<h1>Juegos retro a dos mandos</h1>
-  <p>Jugamos juntos y puntuamos por separado.</p>
-  ${lista.length ? `<h2>Destacados</h2><div class="rejilla">${destacados().map(cartucho).join("")}</div>` : ""}
-  <div class="columnas"><section><h2>Últimas reviews</h2>${lista.map(j => `<div class="post">${portada(j)}<div>
-    <h3><a href="#juego-${j.id}">${j.titulo}</a></h3><p>${fecha(j.fecha)}, ${j.consola}</p><p>${j.resumen}</p></div></div>`).join("")}</section>
-  <aside><div class="caja"><h3>Quiénes somos</h3><p>${WEB.jugadores.join(" y ")}, dos amigos con ganas de rescatar clásicos.</p></div>
-    <div class="caja"><h3>Síguenos</h3>${redes()}</div>
-    ${WEB.email ? `<div class="caja"><h3>Contacto</h3><a href="mailto:${WEB.email}">${WEB.email}</a></div>` : ""}
-  </aside></div>`;
-}
-
-function videojuegos() {
-  const consolas = [...new Set(lista.map(j => j.consola))];
-  return `<h1>Videojuegos</h1><div class="filtros">
-    <input id="buscar" type="search" placeholder="Buscar un juego" aria-label="Buscar un juego">
-    <select id="consola" aria-label="Consola"><option value="">Todas las consolas</option>${consolas.map(c => `<option>${c}</option>`).join("")}</select>
-  </div><div class="rejilla" id="resultados"></div>`;
-}
-
-function filtrar() {
-  const t = document.getElementById("buscar").value.toLowerCase();
-  const c = document.getElementById("consola").value;
-  const r = lista.filter(j => j.titulo.toLowerCase().includes(t) && (!c || j.consola === c));
-  document.getElementById("resultados").innerHTML = r.map(cartucho).join("") || "<p>No hay ningún juego así. Prueba con otro nombre.</p>";
-}
-
-function review(j) {
-  const puntos = l => `<ul>${(l || []).map(x => `<li>${x}</li>`).join("")}</ul>`;
-  return `<article><h1>${j.titulo}</h1><p>${j.consola}, ${fecha(j.fecha)}</p>${portada(j)}
-    ${(j.texto || "").split(/\n+/).map(p => `<p>${p}</p>`).join("")}
-    <h3>Lo bueno</h3>${puntos(j.bueno)}<h3>Lo malo</h3>${puntos(j.malo)}
-    <div class="caja">${WEB.jugadores.map((n, i) => `<p>${n}: <span class="nota">${j.notas[i]}/10</span></p>`).join("")}
-    <p>Nota Jankstation64: <span class="nota">${media(j)}/10</span></p></div>
-    <p><a href="#videojuegos">Volver a videojuegos</a></p></article>`;
-}
-
-function pintar() {
-  const ruta = location.hash.slice(1) || "inicio";
-  const juego = lista.find(j => "juego-" + j.id === ruta);
-  if (juego) app.innerHTML = review(juego);
-  else if (ruta === "videojuegos") {
-    app.innerHTML = videojuegos();
-    document.getElementById("buscar").oninput = filtrar;
-    document.getElementById("consola").onchange = filtrar;
-    filtrar();
-  } else app.innerHTML = inicio();
-  document.querySelectorAll("nav a").forEach(a =>
-    a.hash === "#" + (juego ? "videojuegos" : ruta) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  scrollTo(0, 0);
-}
-Promise.all([leer("data/juegos.json"), leer("data/ajustes.json")]).then(([juegos, a]) => {
-  WEB = { ...a, jugadores: [a.jugador1, a.jugador2], redes: a.redes || [] };
-  lista = juegos.map(j => ({ ...j, id: crearId(j.titulo), notas: [Number(j.nota1), Number(j.nota2)] }))
-    .sort((x, y) => y.fecha.localeCompare(x.fecha));
-  document.getElementById("lista-redes").innerHTML = itemsRedes();
-  addEventListener("hashchange", pintar);
-  pintar();
-}).catch(() => app.innerHTML = "<p>No se han podido cargar las reviews. Recarga la página.</p>");
-</script>
+<footer>Jankstation64. Dos mandos, juegos viejos y opiniones sinceras.<br><button id="crt">Activar o quitar efecto de tele</button></footer>
+<script src="app.js"></script>
 </body>
 </html>

@@ -11,14 +11,23 @@ content:
       - { name: titulo, label: Título, type: string, required: true }
       - { name: consola, label: Consola, type: string, required: true }
       - { name: fecha, label: Fecha, type: date, required: true }
-      - { name: nota1, label: Nota de Silvalions (0 a 10), type: number, required: true }
-      - { name: nota2, label: Nota de TrueZamba (0 a 10), type: number, required: true }
+      - { name: nota1, label: "Nota de Silvalions (vacía si no juega)", type: number }
+      - { name: nota2, label: "Nota de TrueZamba (vacía si no juega)", type: number }
       - { name: destacado, label: Destacado, type: boolean }
       - { name: portada, label: Portada, type: image }
       - { name: resumen, label: Resumen, type: string }
       - { name: texto, label: Review, type: text }
       - { name: bueno, label: Lo bueno, type: string, list: true }
       - { name: malo, label: Lo malo, type: string, list: true }
+      - { name: jank, label: "Jankómetro (1 pulido, 5 caos)", type: number }
+      - { name: tags, label: "Etiquetas (sin #)", type: string, list: true }
+      - { name: anio, label: Año del juego, type: number }
+      - { name: modo, label: Modo de juego, type: string }
+      - { name: horas, label: Horas jugadas, type: number }
+      - { name: completado, label: Completado, type: boolean }
+      - { name: frase, label: La frase del directo, type: string }
+      - { name: video, label: Enlace al vídeo o directo, type: string }
+      - { name: clip, label: Enlace al clip, type: string }
   - name: ajustes
     label: Ajustes de la web
     type: file
@@ -26,7 +35,11 @@ content:
     fields:
       - { name: jugador1, label: Jugador 1, type: string }
       - { name: jugador2, label: Jugador 2, type: string }
+      - { name: avatar1, label: Avatar del jugador 1, type: image }
+      - { name: avatar2, label: Avatar del jugador 2, type: image }
       - { name: email, label: Correo, type: string }
+      - { name: horario, label: Horario de directos, type: string }
+      - { name: proximos, label: Próximos juegos, type: string, list: true }
       - name: redes
         label: Redes sociales
         type: object

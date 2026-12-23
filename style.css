@@ -46,4 +46,14 @@ summary:hover,details[open] summary{border-color:var(--cian)}
 details ul{position:absolute;right:0;top:100%;min-width:220px;list-style:none;background:var(--negro);border:3px solid var(--cian);padding:6px 0}
 details li{padding:6px 14px}
 @media(max-width:600px){details ul{right:auto;left:0}}
-.caja ul { list-style-position: inside; }
+.caja ul{list-style-position:inside}
+img.portada{display:block;width:100%;object-fit:cover}
+.avatar{display:inline-block;width:22px;height:22px;margin-right:6px;vertical-align:middle;object-fit:cover;border:3px solid var(--negro);background:var(--rosa)}
+.avatar.j1{background:var(--cian)}
+.par{display:inline-block;margin-right:8px}
+.par b,.caja b{color:var(--amarillo)}
+.chapa{display:inline-block;background:var(--amarillo);color:var(--negro);font:700 15px "Pixelify Sans",sans-serif;padding:2px 8px}
+blockquote{border-left:6px solid var(--rosa);padding-left:14px;margin:18px 0}
+button{font:inherit;cursor:pointer;background:var(--negro);color:var(--texto);border:3px solid var(--cian);padding:6px 12px;margin-top:10px}
+.sin-tele::after{display:none}
+.secreto{--fondo:#0f380f;--panel:#306230;--negro:#082008;--rosa:#8bac0f;--amarillo:#e0f8a0;--cian:#9bbc0f}
