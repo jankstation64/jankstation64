@@ -1,23 +1,21 @@
 {
-  "jugador1": "Jugador 1",
-  "jugador2": "Jugador 2",
-  "email": "",
+  "jugador1": "Silvalions",
+  "jugador2": "TrueZamba",
+  "email": "jankstation64@gmail.com",
   "redes": [
     {
       "nombre": "YouTube",
-      "url": ""
+      "url": "https://www.youtube.com/@JankStation64"
     },
     {
       "nombre": "Twitch",
-      "url": ""
+      "url": "https://www.twitch.tv/jankstation64/"
     },
     {
-      "nombre": "Instagram",
-      "url": ""
+      "nombre": "Instagram"
     },
     {
-      "nombre": "TikTok",
-      "url": ""
+      "nombre": "TikTok"
     }
   ]
 }
