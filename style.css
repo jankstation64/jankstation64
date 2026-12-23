@@ -57,3 +57,4 @@ blockquote{border-left:6px solid var(--rosa);padding-left:14px;margin:18px 0}
 button{font:inherit;cursor:pointer;background:var(--negro);color:var(--texto);border:3px solid var(--cian);padding:6px 12px;margin-top:10px}
 .sin-tele::after{display:none}
 .secreto{--fondo:#0f380f;--panel:#306230;--negro:#082008;--rosa:#8bac0f;--amarillo:#e0f8a0;--cian:#9bbc0f}
+.logo img{display:block;width:110px;height:110px}
