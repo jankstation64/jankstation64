@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "titulo": "Mario Party Advance",
+    "consola": "Game Boy Advance",
+    "fecha": "2026-12-23",
+    "nota1": 8,
+    "nota2": 9,
+    "destacado": true,
+    "portada": "img/Mario_Party_Advance_-_Box_art.png",
+    "resumen": "Un Mario Party de bolsillo que cambia la fiesta por una aventura casi en solitario",
+    "texto": "Mario Party Advance no es el Mario Party que esperas. En lugar de competir por estrellas contra tres rivales, el modo principal te lleva por un tablero grande cumpliendo encargos para sus habitantes. Los minijuegos son rápidos, sencillos y perfectos para partidas cortas, y los cachivaches que vas desbloqueando son un extra curioso. El problema es que el multijugador se queda muy corto, y eso en un Mario Party pesa mucho. Además, depender de los dados puede hacer que avanzar se vuelva repetitivo.",
+    "bueno": [
+      "Minijuegos cortos y directos",
+      "Bastante contenido por desbloquear",
+      "Colorido y con sentido del humor"
+    ],
+    "malo": [
+      "Multijugador muy limitado",
+      "Ritmo repetitivo",
+      "Mucho peso del azar"
+    ]
+  }
+]
