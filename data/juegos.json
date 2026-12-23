@@ -18,6 +18,11 @@
       "Multijugador muy limitado",
       "Ritmo repetitivo",
       "Mucho peso del azar"
-    ]
+    ],
+    "jank": 3,
+    "anio": 2005,
+    "modo": "Minijuegos",
+    "horas": 7,
+    "completado": false
   }
 ]
