@@ -17,6 +17,12 @@ content:
       - { name: portada, label: Portada, type: image }
       - { name: resumen, label: Resumen, type: string }
       - { name: texto, label: Review, type: text }
+      - { name: opinion1, label: "Opinión de Silvalions", type: text }
+      - { name: bueno1, label: "Lo mejor según Silvalions", type: string, list: true }
+      - { name: malo1, label: "Lo peor según Silvalions", type: string, list: true }
+      - { name: opinion2, label: "Opinión de TrueZamba", type: text }
+      - { name: bueno2, label: "Lo mejor según TrueZamba", type: string, list: true }
+      - { name: malo2, label: "Lo peor según TrueZamba", type: string, list: true }
       - { name: bueno, label: Lo bueno, type: string, list: true }
       - { name: malo, label: Lo malo, type: string, list: true }
       - { name: jank, label: "Jankómetro (1 pulido, 5 caos)", type: number }
@@ -28,6 +34,27 @@ content:
       - { name: frase, label: La frase del directo, type: string }
       - { name: video, label: Enlace al vídeo o directo, type: string }
       - { name: clip, label: Enlace al clip, type: string }
+  - name: videos
+    label: Vídeos y clips
+    type: file
+    path: data/videos.json
+    list: true
+    fields:
+      - { name: titulo, label: Título, type: string, required: true }
+      - { name: tipo, label: Tipo, type: select, options: { values: [Clip de Twitch, Directo completo, YouTube] } }
+      - { name: url, label: Enlace, type: string, required: true }
+      - { name: juego, label: "Juego (título igual que en la review)", type: string }
+  - name: guias
+    label: Guías
+    type: file
+    path: data/guias.json
+    list: true
+    fields:
+      - { name: titulo, label: Título, type: string, required: true }
+      - { name: autor, label: Autor, type: string }
+      - { name: juego, label: "Juego (título igual que en la review)", type: string }
+      - { name: tags, label: Etiquetas, type: string, list: true }
+      - { name: texto, label: "Texto (empieza con ## cada apartado)", type: text }
   - name: ajustes
     label: Ajustes de la web
     type: file
@@ -38,6 +65,16 @@ content:
       - { name: avatar1, label: Avatar del jugador 1, type: image }
       - { name: avatar2, label: Avatar del jugador 2, type: image }
       - { name: email, label: Correo, type: string }
+      - { name: jugando, label: "Qué estamos jugando ahora", type: string }
+      - { name: historia, label: "Historia del proyecto", type: text }
+      - { name: bio1, label: "Presentación de Silvalions", type: text }
+      - { name: consola1, label: "Consola favorita de Silvalions", type: string }
+      - { name: mania1, label: "Manías de Silvalions", type: string }
+      - { name: red1, label: "Red social de Silvalions", type: string }
+      - { name: bio2, label: "Presentación de TrueZamba", type: text }
+      - { name: consola2, label: "Consola favorita de TrueZamba", type: string }
+      - { name: mania2, label: "Manías de TrueZamba", type: string }
+      - { name: red2, label: "Red social de TrueZamba", type: string }
       - { name: horario, label: Horario de directos, type: string }
       - { name: proximos, label: Próximos juegos, type: string, list: true }
       - name: redes
