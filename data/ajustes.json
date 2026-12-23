@@ -1,0 +1,23 @@
+{
+  "jugador1": "Jugador 1",
+  "jugador2": "Jugador 2",
+  "email": "",
+  "redes": [
+    {
+      "nombre": "YouTube",
+      "url": ""
+    },
+    {
+      "nombre": "Twitch",
+      "url": ""
+    },
+    {
+      "nombre": "Instagram",
+      "url": ""
+    },
+    {
+      "nombre": "TikTok",
+      "url": ""
+    }
+  ]
+}
