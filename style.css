@@ -1,0 +1,48 @@
+:root{--fondo:#1c1640;--panel:#2a2260;--texto:#f6f0dc;--rosa:#ff4f9a;--amarillo:#ffd23f;--cian:#4de1d2;--negro:#0d0a22}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--fondo);color:var(--texto);font:16px/1.65 "IBM Plex Sans",sans-serif}
+/* líneas de televisor de tubo */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,#0002 3px 4px)}
+a{color:var(--cian)}
+:focus-visible{outline:3px solid var(--amarillo);outline-offset:2px}
+header{background:var(--negro);border-bottom:6px solid var(--rosa)}
+.barra{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.ancho,.barra{max-width:1060px;margin:auto;padding:22px 18px}
+.logo{font:clamp(16px,4vw,24px) "Press Start 2P",monospace;color:var(--amarillo);text-decoration:none;text-shadow:3px 3px var(--rosa)}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{font:700 18px "Pixelify Sans",sans-serif;color:var(--texto);text-decoration:none;padding:4px 12px;border:3px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--cian)}
+h1,h2,h3{font-family:"Pixelify Sans",sans-serif;line-height:1.2}
+h1{font-size:clamp(28px,5vw,42px);margin-bottom:8px}
+h2{font-size:28px;margin:36px 0 16px;color:var(--amarillo)}
+h3{font-size:21px}
+.rejilla{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+/* tarjeta con forma de cartucho */
+.cartucho{display:block;color:var(--texto);text-decoration:none;background:#6d6a82;padding:26px 12px 14px;border-radius:18px 18px 4px 4px;box-shadow:6px 6px 0 var(--negro)}
+.cartucho:hover{transform:translateY(-6px)}
+.etiqueta{background:var(--panel);border:3px solid var(--negro);padding-bottom:12px;height:100%}
+.etiqueta>div:not(.portada){padding:0 12px}
+.portada{aspect-ratio:16/10;background:linear-gradient(135deg,var(--rosa) 0 50%,var(--cian) 50%);background-size:cover;background-position:center;margin-bottom:10px}
+.nota{font:14px "Press Start 2P",monospace;color:var(--amarillo)}
+.columnas{display:grid;gap:30px;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+@media(max-width:760px){.columnas{grid-template-columns:1fr}}
+.post{display:grid;grid-template-columns:150px 1fr;gap:16px;margin-bottom:22px;background:var(--panel);border:3px solid var(--negro);padding:12px}
+@media(max-width:480px){.post{grid-template-columns:1fr}}
+.post .portada{margin:0;align-self:start}
+.caja{background:var(--panel);border:3px solid var(--cian);padding:16px;margin-top:36px}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 24px}
+input,select{font:inherit;padding:8px 12px;background:var(--negro);color:var(--texto);border:3px solid var(--cian)}
+article{max-width:720px}
+article p,article h3{margin:14px 0}
+article ul{padding-left:20px}
+article .portada{max-width:100%}
+footer{background:var(--negro);text-align:center;padding:24px;margin-top:50px}
+
+/* desplegable de redes */
+details{position:relative;z-index:5}
+summary{font:700 18px "Pixelify Sans",sans-serif;padding:4px 12px;border:3px solid transparent;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:hover,details[open] summary{border-color:var(--cian)}
+details ul{position:absolute;right:0;top:100%;min-width:220px;list-style:none;background:var(--negro);border:3px solid var(--cian);padding:6px 0}
+details li{padding:6px 14px}
+@media(max-width:600px){details ul{right:auto;left:0}}

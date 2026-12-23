@@ -1,0 +1,35 @@
+media:
+  input: img
+  output: img
+content:
+  - name: reviews
+    label: Reviews
+    type: file
+    path: data/juegos.json
+    list: true
+    fields:
+      - { name: titulo, label: Título, type: string, required: true }
+      - { name: consola, label: Consola, type: string, required: true }
+      - { name: fecha, label: Fecha, type: date, required: true }
+      - { name: nota1, label: Nota del jugador 1 (0 a 10), type: number, required: true }
+      - { name: nota2, label: Nota del jugador 2 (0 a 10), type: number, required: true }
+      - { name: portada, label: Portada, type: image }
+      - { name: resumen, label: Resumen, type: string }
+      - { name: texto, label: Review, type: text }
+      - { name: bueno, label: Lo bueno, type: string, list: true }
+      - { name: malo, label: Lo malo, type: string, list: true }
+  - name: ajustes
+    label: Ajustes de la web
+    type: file
+    path: data/ajustes.json
+    fields:
+      - { name: jugador1, label: Jugador 1, type: string }
+      - { name: jugador2, label: Jugador 2, type: string }
+      - { name: email, label: Correo, type: string }
+      - name: redes
+        label: Redes sociales
+        type: object
+        list: true
+        fields:
+          - { name: nombre, label: Nombre, type: string }
+          - { name: url, label: Enlace, type: string }
