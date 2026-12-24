@@ -59,3 +59,4 @@ button{font:inherit;cursor:pointer;background:var(--negro);color:var(--texto);bo
 .secreto{--fondo:#0f380f;--panel:#306230;--negro:#082008;--rosa:#8bac0f;--amarillo:#e0f8a0;--cian:#9bbc0f}
 .logo img{display:block;width:110px;height:110px}
 img.portada { object-fit: contain; }
+aside .avatar { width: 56px; height: 56px; margin: 0 10px 6px 0; }
